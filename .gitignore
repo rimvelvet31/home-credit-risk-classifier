@@ -227,3 +227,7 @@ __marimo__/
 
 # Trained models
 /models/
+
+# MLflow
+/mlflow.db
+/mlruns/
