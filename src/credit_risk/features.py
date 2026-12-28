@@ -3,6 +3,17 @@ from pathlib import Path
 
 import duckdb
 
+FEATURES = [
+    "income",
+    "loan_amount",
+    "loan_payment",
+    "age_years",
+    "years_employed",
+    "active_loans",
+    "past_refusals",
+    "avg_days_late",
+]
+
 QUERY = """
 -- 1. Active loans at other lenders, one row per person
 WITH bureau_summary AS (

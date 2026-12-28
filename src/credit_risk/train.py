@@ -6,16 +6,7 @@ import mlflow
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import brier_score_loss
 
-FEATURES = [
-    "income",
-    "loan_amount",
-    "loan_payment",
-    "age_years",
-    "years_employed",
-    "active_loans",
-    "past_refusals",
-    "avg_days_late",
-]
+from credit_risk.features import FEATURES
 
 
 def train(table):
