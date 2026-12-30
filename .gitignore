@@ -224,3 +224,10 @@ __marimo__/
 
 # Kaggle data, never commit
 /data/
+
+# Trained models
+/models/
+
+# MLflow
+/mlflow.db
+/mlruns/

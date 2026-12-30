@@ -35,3 +35,20 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build the image and start both services
+        run: docker compose up --build --wait --wait-timeout 120
+
+      - name: Check the API answers
+        run: curl --fail http://localhost:8000/health
+
+      - name: Show logs if something failed
+        if: failure()
+        run: docker compose logs
