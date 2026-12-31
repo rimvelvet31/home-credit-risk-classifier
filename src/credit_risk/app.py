@@ -2,8 +2,20 @@ import os
 
 import requests
 import streamlit as st
+from google.auth.exceptions import GoogleAuthError
+from google.auth.transport.requests import Request
+from google.oauth2.id_token import fetch_id_token
 
 API_URL = os.getenv("API_URL", "http://localhost:8000")
+
+
+def get_headers():
+    """On Cloud Run the API is private, so send a Google identity token."""
+    if not API_URL.startswith("https://"):
+        return {}
+    token = fetch_id_token(Request(), API_URL)
+    return {"Authorization": f"Bearer {token}"}
+
 
 st.title("Loan review")
 
@@ -39,9 +51,11 @@ if submitted:
     }
 
     try:
-        response = requests.post(f"{API_URL}/predict", json=applicant, timeout=10)
+        response = requests.post(
+            f"{API_URL}/predict", json=applicant, headers=get_headers(), timeout=10
+        )
         response.raise_for_status()
-    except requests.RequestException:
+    except (requests.RequestException, GoogleAuthError):
         st.error("The risk service is not available. Try again.")
         st.stop()
 
